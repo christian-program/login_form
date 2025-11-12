@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Login</title>
+        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .modal{
+                z-index: 1;
+                position: fixed;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: rgb(0, 0, 0);
+                background-color: rgba(0, 0, 0, 0.4);
+                padding-top: 60px;
+                display: none;
+            }
+
+            .modal-content {
+                background-color: #fefefe;
+                margin: 5px auto;
+                border: 1px solid #888;
+                width: 80%;
+            }
+            /*The close button*/
+            .closebtn {
+                position: absolute;
+                right: 25px;
+                top: 0;
+                color: #000;
+                font-size: 35px;
+                font-weight: bold;
+            }
+
+            .closebtn:hover, 
+            .closebtn:focus {
+                color: red;
+                cursor: pointer;
+            }
+
+             body {
+                font-family: 'Times New Roman', Times, serif;
+            }
+
+            form {
+                border: 3px solid #f1f1f1;
+            }
+
+            input[type=password], 
+            input[type=text] {
+                width: 100%;
+                padding: 12px 20px;
+                margin: 6px 0;
+                display: inline-block;
+                border: 1px solid #ccc;
+                box-sizing: border-box;
+            }
+
+            button {
+                background-color: #04AA6D;
+                color: white;
+                padding: 14px 20px;
+                margin: 6px 0;
+                border: none;
+                cursor: pointer;
+                width: 100%;
+            }
+            button:hover {
+                opacity: 0.8;
+            }
+
+            /* cancel button */
+            .cancelbtn{
+                width: auto;
+                padding: 10px 18px;
+                background-color: #f44336;
+            }
+
+            .profilecontainer {
+                text-align: center;
+                margin: 8px 0 8px 0;
+            }
+
+            img.profile {
+                width: 18%;
+                border-radius: 50%;
+            }
+
+            .container {
+                padding: 14px;
+            }
+            .cancelbtncontainer {
+                background-color: #f1f1f1;
+            }
+
+            span.psw {
+                float: right;
+                padding-top: 16px;
+
+            }
+            @media screen and (width: 300px) {
+                span.psw {
+                    display: block;
+                    float: none;
+                }
+                .cancelbtn {
+                    width: 100px;
+                }
+            }
+
+            .animation {
+                -webkit-animation: animatezoom 0.6s;
+                animation: animatezoom 0.6s;
+            }
+
+            @-webkit-keyframes animatezoom{
+                from {-webkit-transform: scale(0)}
+                to {-webkit-transform: scale(1)}
+
+            }
+            @keyframes animatezoom {
+                from {transform: scale(0)}
+                to {transform: scale(1)}
+            }
+
+        </style>
+    </head>
+    <body>
+        <button id="popupmodal">Login</button>
+
+        <!--Model-->
+        <div class="modal" id="modal">
+            <span class="closebtn" title="Close Modal">&times;</span>
+
+            <form action="#" method="post" class="modal-content animate">
+                <div class="profilecontainer">
+                    <img src="profile.jpg" alt="profile" class="profile">
+                </div>
+
+                <div class="container"> 
+                    <label for="uname"><b>Username</b></label>
+                    <input type="text" placeholder="Enter Username" name="uname" required>
+
+                    <label for="psw"><b>Password</b></label>
+                    <input type="password" placeholder="Enter password" name="psw" required>
+
+                    <button type="submit">Login</button>
+                    <label for="remember">
+                        <input type="checkbox" checked="checked" name="remember">
+                        Remember me
+                    </label>
+                </div>
+
+                <div class="container">
+                    <button type="button" class="cancelbtn" id="cancelbtn">Cancel</button>
+                    <span class="psw">Forget <a href="#">Password?</a></span>
+                </div>
+            </form>
+        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                document.querySelector("#popupmodal").onclick = () => {
+                    document.querySelector(".modal").style.display = 'block';
+                }
+
+                document.querySelector("#cancelbtn").onclick = () => {
+                   document.querySelector(".modal").style.display = 'none'; 
+                } 
+
+                document.querySelector(".closebtn").onclick = () => {
+                   document.querySelector(".modal").style.display = 'none'; 
+                } 
+
+                window.onclick = (event) => {
+                    if(event.target == document.querySelector('.modal')){
+                        document.querySelector('.modal').style.display = "none";
+                    } 
+                }
+            })
+            
+        </script>
+    </body>
+</html>
